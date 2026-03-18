@@ -1,0 +1,9 @@
+{
+  "name": "Calculadora 3D PRO",
+  "short_name": "Calc3D",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "icons": []
+}

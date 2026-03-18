@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Precificação 3D - HTML</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    .subtitle {
+      margin: 0;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 14px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .field input {
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      width: 100%;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .section-card {
+      margin-top: 20px;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+    .section-card.random {
+      border-left: 6px solid #8b5cf6;
+      background: linear-gradient(135deg, rgba(139,92,246,0.10), rgba(236,72,153,0.06));
+    }
+    .section-card.shopee {
+      border-left: 6px solid #f97316;
+      background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(255,237,213,0.55));
+    }
+    .section-card.ml {
+      border-left: 6px solid #facc15;
+      background: linear-gradient(135deg, rgba(250,204,21,0.18), rgba(254,249,195,0.65));
+    }
+    .section-title {
+      margin: 24px 0 12px;
+      font-size: 15px;
+      color: #111827;
+      font-weight: 700;
+    }
+    .section-card .section-title {
+      margin-top: 0;
+    }
+    .results {
+      display: grid;
+      gap: 16px;
+    }
+    .result-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fcfcfd;
+    }
+    .result-box.random {
+      border: 1px solid rgba(139,92,246,0.25);
+      background: linear-gradient(135deg, rgba(139,92,246,0.10), rgba(236,72,153,0.05));
+    }
+    .result-box.shopee {
+      border: 1px solid rgba(249,115,22,0.28);
+      background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(255,237,213,0.45));
+    }
+    .result-box.ml {
+      border: 1px solid rgba(250,204,21,0.35);
+      background: linear-gradient(135deg, rgba(250,204,21,0.16), rgba(254,249,195,0.55));
+    }
+    .result-box h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    .price {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 6px 0 12px;
+      color: #111827;
+    }
+    .result-box.random .price,
+    .result-box.random h3 {
+      color: #7c3aed;
+    }
+    .result-box.shopee .price,
+    .result-box.shopee h3 {
+      color: #ea580c;
+    }
+    .result-box.ml .price,
+    .result-box.ml h3 {
+      color: #ca8a04;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mini { margin-top:6px;
+      background: #f3f4f6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .mini span {
+      display: block;
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .mini strong {
+      font-size: 15px;
+    }
+    .base-cost {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #eef2ff;
+      font-weight: 700;
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .fields { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 12px; }
+      .header, .card { padding: 16px; border-radius: 14px; }
+      h1 { font-size: 24px; }
+      .price { font-size: 26px; }
+      .mini-grid { grid-template-columns: 1fr; }
+    }
+  
+.best {
+  border: 2px solid #10b981 !important;
+  background: #ecfdf5 !important;
+}
+.alert {
+  color: #dc2626;
+  font-weight: bold;
+  margin-top:10px;
+}
+
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10b981">
+
+<script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  const btn = document.getElementById('installBtn');
+  if(btn) btn.style.display = 'block';
+});
+
+function instalarApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=> deferredPrompt = null);
+  }
+}
+</script>
+
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+<button id="installBtn" onclick="instalarApp()" style="display:none; float:right; background:#10b981; color:white; border:none; padding:8px 12px; border-radius:10px; cursor:pointer;">📲 Instalar App</button>
+      <h1>Calculadora de Precificação 3D</h1>
+      <p class="subtitle">
+        Preencha os custos da sua peça e veja automaticamente o preço ideal para venda particular, Shopee e Mercado Livre.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Custos da peça</h2>
+<div class="field" style="margin-bottom:10px;">
+<label>Nome do produto</label>
+<input id="productName" type="text" placeholder="Ex: Suporte PS5" />
+</div>
+
+        <div class="fields">
+          <div class="field">
+            <label>Preço do filamento por kg (R$)</label>
+            <input id="filamentKgPrice" type="number" step="0.01" value="95" />
+          </div>
+          <div class="field">
+            <label>Peso da peça (g)</label>
+            <input id="pieceWeight" type="number" step="0.01" value="180" />
+          </div>
+          <div class="field">
+            <label>Horas de impressão</label>
+            <input id="printHours" type="number" step="0.01" value="8" />
+          </div>
+          <div class="field">
+            <label>Custo de energia por hora (R$)</label>
+            <input id="energyPerHour" type="number" step="0.01" value="0.45" />
+          </div>
+          <div class="field">
+            <label>Desgaste da máquina (R$)</label>
+            <input id="machineWear" type="number" step="0.01" value="2.50" />
+          </div>
+          <div class="field">
+            <label>Mão de obra (R$)</label>
+            <input id="labor" type="number" step="0.01" value="8" />
+          </div>
+          <div class="field">
+            <label>Embalagem (R$)</label>
+            <input id="packaging" type="number" step="0.01" value="3" />
+          </div>
+          <div class="field">
+            <label>Custos extras (R$)</label>
+            <input id="extraCost" type="number" step="0.01" value="0" />
+          </div>
+          <div class="field">
+            <label>Margem de lucro desejada (%)</label>
+            <input id="desiredMargin" type="number" step="0.01" value="40" />
+          </div>
+        </div>
+
+        <div class="section-card random">
+          <div class="section-title">Venda particular</div>
+          <div class="fields">
+            <div class="field">
+              <label>Taxas ou custos extras (R$)</label>
+              <input id="privateExtra" type="number" step="0.01" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card shopee">
+          <div class="section-title">Shopee</div>
+          <div class="fields">
+            <div class="field">
+              <label>Taxa percentual (%)</label>
+              <input id="shopeeFee" type="number" step="0.01" value="20" />
+            </div>
+            <div class="field">
+              <label>Taxa fixa por pedido (R$)</label>
+              <input id="shopeeFixed" type="number" step="0.01" value="4" />
+            </div>
+            <div class="field">
+              <label>Publicidade / comissão extra (%)</label>
+              <input id="shopeeAds" type="number" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label>Outros custos (R$)</label>
+              <input id="shopeeExtra" type="number" step="0.01" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card ml">
+          <div class="section-title">Mercado Livre</div>
+          <div class="fields">
+            <div class="field">
+              <label>Taxa percentual (%)</label>
+              <input id="mlFee" type="number" step="0.01" value="19" />
+            </div>
+            <div class="field">
+              <label>Taxa fixa por pedido (R$)</label>
+              <input id="mlFixed" type="number" step="0.01" value="6" />
+            </div>
+            <div class="field">
+              <label>Publicidade / comissão extra (%)</label>
+              <input id="mlAds" type="number" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label>Outros custos (R$)</label>
+              <input id="mlExtra" type="number" step="0.01" value="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Resultados</h2>
+        <div class="base-cost" id="baseCost">Custo base total: R$ 0,00</div>
+
+        <div class="results" style="margin-top: 16px;">
+          <div class="result-box random" style="line-height:1.6;">
+            <h3>💰 Venda Particular</h3>
+            <div class="price" id="privatePrice">R$ 0,00</div>
+            <div class="mini-grid">
+              <div class="mini"><span>💵 Lucro</span><strong id="privateProfit">R$ 0,00</strong></div>
+              <div class="mini"><span>📈 Margem</span><strong id="privateMargin">0%</strong></div>
+              <div class="mini"><span>📦 Custos</span><strong id="privateFees">R$ 0,00</strong></div>
+            </div>
+          </div>
+
+          <div class="result-box shopee">
+            <h3>🟠 Shopee</h3>
+            <div class="price" id="shopeePrice">R$ 0,00</div>
+            <div class="mini-grid">
+              <div class="mini"><span>💵 Lucro</span><strong id="shopeeProfit">R$ 0,00</strong></div>
+              <div class="mini"><span>📈 Margem</span><strong id="shopeeMargin">0%</strong></div>
+              <div class="mini"><span>📦 Taxas</span><strong id="shopeeFees">R$ 0,00</strong></div>
+            </div>
+          </div>
+
+          <div class="result-box ml">
+            <h3>🟡 Mercado Livre</h3>
+            <div class="price" id="mlPrice">R$ 0,00</div>
+            <div class="mini-grid">
+              <div class="mini"><span>💵 Lucro</span><strong id="mlProfit">R$ 0,00</strong></div>
+              <div class="mini"><span>📈 Margem</span><strong id="mlMargin">0%</strong></div>
+              <div class="mini"><span>📦 Taxas</span><strong id="mlFees">R$ 0,00</strong></div>
+            </div>
+          </div>
+        </div>
+
+        
+<div style="margin-top:20px;">
+  <button onclick="salvarResultado()" style="padding:10px 15px; border:none; border-radius:10px; background:#10b981; color:white; cursor:pointer;">
+    💾 Salvar resultado
+  </button>
+</div>
+
+<div style="margin-top:15px;">
+  <h3>📊 Histórico</h3>
+  <div id="historico"></div>
+</div>
+
+<div id="alerta" class="alert"></div>
+<div class="footer-note">
+          Essa versão é simples de usar no computador e no celular: basta abrir no navegador.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ids = [
+      'filamentKgPrice','pieceWeight','printHours','energyPerHour','machineWear','labor','packaging','extraCost','desiredMargin',
+      'privateExtra','shopeeFee','shopeeFixed','shopeeAds','shopeeExtra','mlFee','mlFixed','mlAds','mlExtra'
+    ];
+
+    function getNum(id) {
+      const value = parseFloat(document.getElementById(id).value);
+      return isFinite(value) ? value : 0;
+    }
+
+    function brl(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function margin(profit, sale) {
+      return sale > 0 ? ((profit / sale) * 100) : 0;
+    }
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function calculate() {
+      const filamentKgPrice = getNum('filamentKgPrice');
+      const pieceWeight = getNum('pieceWeight');
+      const printHours = getNum('printHours');
+      const energyPerHour = getNum('energyPerHour');
+      const machineWear = getNum('machineWear');
+      const labor = getNum('labor');
+      const packaging = getNum('packaging');
+      const extraCost = getNum('extraCost');
+      const desiredMargin = getNum('desiredMargin') / 100;
+
+      const privateExtra = getNum('privateExtra');
+      const shopeeFee = getNum('shopeeFee') / 100;
+      const shopeeFixed = getNum('shopeeFixed');
+      const shopeeAds = getNum('shopeeAds') / 100;
+      const shopeeExtra = getNum('shopeeExtra');
+      const mlFee = getNum('mlFee') / 100;
+      const mlFixed = getNum('mlFixed');
+      const mlAds = getNum('mlAds') / 100;
+      const mlExtra = getNum('mlExtra');
+
+      const filamentCost = (pieceWeight / 1000) * filamentKgPrice;
+      const energyCost = printHours * energyPerHour;
+      const baseCost = filamentCost + energyCost + machineWear + labor + packaging + extraCost;
+
+      const privateTotalCost = baseCost + privateExtra;
+      const privateDenominator = 1 - desiredMargin;
+      const privatePrice = privateDenominator > 0 ? privateTotalCost / privateDenominator : 0;
+      const privateProfit = privatePrice - privateTotalCost;
+
+      const shopeePercent = shopeeFee + shopeeAds;
+      const shopeeFixedTotal = shopeeFixed + shopeeExtra;
+      const shopeeDenominator = 1 - shopeePercent - desiredMargin;
+      const shopeePrice = shopeeDenominator > 0 ? (baseCost + shopeeFixedTotal) / shopeeDenominator : 0;
+      const shopeeFees = (shopeePrice * shopeePercent) + shopeeFixedTotal;
+      const shopeeProfit = shopeePrice - baseCost - shopeeFees;
+
+      const mlPercent = mlFee + mlAds;
+      const mlFixedTotal = mlFixed + mlExtra;
+      const mlDenominator = 1 - mlPercent - desiredMargin;
+      const mlPrice = mlDenominator > 0 ? (baseCost + mlFixedTotal) / mlDenominator : 0;
+      const mlFees = (mlPrice * mlPercent) + mlFixedTotal;
+      const mlProfit = mlPrice - baseCost - mlFees;
+
+      setText('baseCost', 'Custo base total: ' + brl(baseCost));
+
+      setText('privatePrice', brl(privatePrice));
+      setText('privateProfit', brl(privateProfit));
+      setText('privateMargin', margin(privateProfit, privatePrice).toFixed(1) + '%');
+      setText('privateFees', brl(privateExtra));
+
+      setText('shopeePrice', brl(shopeePrice));
+      setText('shopeeProfit', brl(shopeeProfit));
+      setText('shopeeMargin', margin(shopeeProfit, shopeePrice).toFixed(1) + '%');
+      setText('shopeeFees', brl(shopeeFees));
+
+      setText('mlPrice', brl(mlPrice));
+      setText('mlProfit', brl(mlProfit));
+      setText('mlMargin', margin(mlProfit, mlPrice).toFixed(1) + '%');
+      setText('mlFees', brl(mlFees));
+    }
+
+    ids.forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
+
+    
+// destacar melhor plataforma
+const profits = [
+  {id:'private', value: privateProfit},
+  {id:'shopee', value: shopeeProfit},
+  {id:'ml', value: mlProfit}
+];
+
+let best = profits.reduce((a,b)=> a.value > b.value ? a : b);
+
+// remover classes
+document.querySelectorAll('.result-box').forEach(el=>el.classList.remove('best'));
+
+// aplicar melhor
+if(best.id === 'private') document.querySelector('.result-box.random').classList.add('best');
+if(best.id === 'shopee') document.querySelector('.result-box.shopee').classList.add('best');
+if(best.id === 'ml') document.querySelector('.result-box.ml').classList.add('best');
+
+// alerta margem baixa
+let alerta = "";
+if(privateProfit < 0 || shopeeProfit < 0 || mlProfit < 0){
+  alerta = "⚠️ Atenção: alguma plataforma está dando prejuízo!";
+}
+
+document.getElementById('alerta').innerText = alerta;
+
+calculate();
+  
+function salvarResultado(){
+  const data = new Date().toLocaleString();
+  const produto = document.getElementById('productName').value || 'Sem nome';
+  const base = document.getElementById('baseCost').innerText;
+  const shopee = document.getElementById('shopeePrice').innerText;
+  const ml = document.getElementById('mlPrice').innerText;
+  const priv = document.getElementById('privatePrice').innerText;
+
+  let historico = JSON.parse(localStorage.getItem('hist_3d')) || [];
+
+  historico.push({
+    produto,
+    data,
+    base,
+    shopee,
+    ml,
+    priv
+  });
+
+  localStorage.setItem('hist_3d', JSON.stringify(historico));
+  mostrarHistorico();
+}
+
+function mostrarHistorico(){
+  let historico = JSON.parse(localStorage.getItem('hist_3d')) || [];
+  const div = document.getElementById('historico');
+  div.innerHTML = "";
+
+  historico.slice().reverse().forEach(item=>{
+    div.innerHTML += `
+      <div style="border:1px solid #e5e7eb; padding:14px; margin:8px 0; border-radius:14px; background:#f9fafb; line-height:1.6;">
+        <strong style='font-size:16px;'>📦 ${item.produto}</strong><br><small style='color:#6b7280;'>🕒 ${item.data}</small><br><br>
+        💰 ${item.base}<br>
+        💰 Particular: <strong>${item.priv}</strong><br>
+        🟠 Shopee: <strong>${item.shopee}</strong><br>
+        🟡 Mercado Livre: <strong>${item.ml}</strong>
+      </div>
+    `;
+  });
+}
+
+window.addEventListener('load', mostrarHistorico);
+
+</script>
+</body>
+</html>
